@@ -1,4 +1,4 @@
-# Extended documentation to the DNP_VPN
+# Extended documentation to the DNP_DAPPMANAGER
 
 ## Crossbar calls
 
@@ -13,27 +13,54 @@ The response is a stringified object always contains three keys:
 }
 ```
 
-### VPN procedures
+### DAPPMANAGER procedures
 
 ```
-domain: <event>.vpn.dnp.dappnode.eth
+domain: <event>.dappmanager.dnp.dappnode.eth
 ```
+
 
 | event | kwargs | result |
-| ---   | -----  | ----   |
-| addDevice    | id | {} |
-| removeDevice | id | {} |
-| toggleAdmin  | id | {} |
-| listDevices  | -  | [{ deviceObject }] |
-| getParams    | -  | {param: paramValue, ...}
-| statusUPnP   | -  | {openPorts, UPnP, msg} |
-| statusExternalIp | - | {externalIpResolves, attempts, INT_IP, EXT_IP} |
+| ----- | ------ | ------ |
+| installPacakge | id | {} |
+| removePackage | id, deleteVolumes | {} |
+| togglePackage | id, timeout | {} |
+| restartPackage | id | {} |
+| restartPackageVolumes | id | {} |
+| updatePackageEnv | id, envs, restart, isCore | {} |
+| logPackage | id, options | {id, logs} |
+| fetchPackageVersions | id | [{ versionObject }] |
+| fetchPackageData | id | {manifest, avatar} |
+| listPackages | - | [{ pkgDataObject }] |
+| fetchDirectory | - | [{name, status}] |
 
-#### DeviceObject
+
+
+
+#### pkgDataObject
+
 ```javascript
 {
-    name: 'string',
-    password: 'string',
-    ip: 'string'
+  id: '927623894...', (string)
+  isDNP: true, (boolean)
+  created: date (string),
+  image: imageName, (string)
+  name: otpweb.dnp.dappnode.eth, (string)
+  shortName: otpweb, (string)
+  version: '0.0.4', (string)
+  ports: listOfPorts, (string)
+  state: 'exited', (string)
+  running: true, (boolean)
+  ...
+  envs: envVariables (object)
+}
+```
+
+
+#### versionObject
+```javascript
+{
+  version: '0.0.4', (string)
+  manifest: manifest (object)
 }
 ```
